@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System - Social Listening MVP
+   Tema oscuro minimalista para análisis de datos musicales
+   Todos los colores en HSL
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+
+    /* Platform colors */
+    --youtube: 0 100% 50%;
+    --instagram: 340 75% 54%;
+    --facebook: 221 44% 41%;
+
+    /* Sentiment colors (3 categories) */
+    --sentiment-positive: 141 73% 42%;
+    --sentiment-negative: 0 84% 60%;
+    --sentiment-neutral: 215 16% 47%;
+
+    /* Feeling colors (4 categories) */
+    --feeling-nostalgia: 262 83% 58%;
+    --feeling-hype: 45 93% 47%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 95%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 18%;
+    --input: 240 5% 18%;
+    --ring: 262 83% 58%;
+
+    /* Platform colors - dark mode */
+    --youtube: 0 100% 50%;
+    --instagram: 340 75% 54%;
+    --facebook: 221 44% 51%;
+
+    /* Sentiment colors - dark mode (3 categories) */
+    --sentiment-positive: 141 73% 42%;
+    --sentiment-negative: 0 84% 60%;
+    --sentiment-neutral: 240 5% 65%;
+
+    /* Feeling colors - dark mode (4 categories) */
+    --feeling-nostalgia: 262 83% 58%;
+    --feeling-hype: 45 93% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(280 80% 50%) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(240 10% 8%) 100%);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(280 80% 60%) 50%, hsl(320 70% 50%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero glows - multiple colors */
+  .hero-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.3) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .hero-glow-pink {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsl(320 70% 50% / 0.2) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .hero-glow-blue {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, hsl(220 80% 50% / 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  /* Grid pattern background */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Scroll indicator animation */
+  @keyframes bounce-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  /* Feature card hover glow */
+  .feature-card-glow {
+    transition: all 0.3s ease;
+  }
+
+  .feature-card-glow:hover {
+    box-shadow: 0 20px 40px -15px hsl(var(--primary) / 0.3);
+    transform: translateY(-4px);
+  }
+
+  /* Profile Avatar Ring - Purple glow effect */
+  .profile-avatar-ring {
+    @apply rounded-full p-1;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(280 80% 60%) 50%, hsl(320 70% 50%) 100%);
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 0 60px hsl(var(--primary) / 0.3);
+  }
+
+  /* Profile Cover Banner */
+  .profile-cover {
+    @apply bg-card;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(262 30% 15%) 100%);
+  }
+
+  /* Platform icon buttons */
+  .platform-icon-button {
+    @apply flex items-center justify-center w-10 h-10 rounded-full bg-card/80 backdrop-blur-sm border border-border/50 transition-all duration-200;
+  }
+
+  .platform-icon-button:hover {
+    @apply bg-primary/20 border-primary/50 scale-110;
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.3);
+  }
+}

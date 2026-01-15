@@ -1,0 +1,19 @@
+project_id = "tasatxfynwuszeayhplg"
+
+[functions.generate-insights]
+verify_jwt = false
+
+[functions.fetch-youtube-stats]
+verify_jwt = false
+
+[functions.youtube-channel-stats]
+verify_jwt = false
+
+[functions.analyze-comments]
+verify_jwt = false
+
+[functions.save-correction]
+verify_jwt = false
+
+[functions.generate-politician-bio]
+verify_jwt = false
